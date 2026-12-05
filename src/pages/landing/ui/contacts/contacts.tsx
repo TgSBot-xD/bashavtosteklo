@@ -17,13 +17,13 @@ export function Contacts() {
       className="flex w-full flex-col gap-4 px-4 lg:max-w-4xl lg:px-0 xl:max-w-5xl 2xl:max-w-7xl"
     >
       <div className="flex w-max flex-col gap-2">
-        <h5 className="text-foreground text-2xl font-bold">Контакты и запись</h5>
+        <h2 className="text-foreground text-2xl font-bold">Контакты и запись</h2>
         <Divider />
       </div>
 
       <div className="flex w-full flex-col gap-4 shadow-2xl/20 md:grid md:grid-cols-2">
         <div className="bg-card flex flex-col rounded-lg p-4 shadow-2xl">
-          {renderContactInfo()}
+          <dl>{renderContactInfo()}</dl>
           <ContactForm />
         </div>
         <Suspense fallback={<SkeletonMapContacts />}>
@@ -35,11 +35,19 @@ export function Contacts() {
 }
 
 export function renderContactInfo() {
-  return contactInfoData.map(({ id, title, description }) => {
+  return contactInfoData.map(({ id, title, description, href }) => {
     return (
       <div key={id} className="flex flex-col p-2">
-        <h6 className="text-sm font-bold">{title}</h6>
-        <span className="text-foreground/70 text-sm">{description}</span>
+        <dt className="text-sm font-bold">{title}</dt>
+        <dd className="text-foreground/70 text-sm">
+          {href ? (
+            <a className="hover:text-primary underline-offset-4 hover:underline" href={href}>
+              {description}
+            </a>
+          ) : (
+            description
+          )}
+        </dd>
       </div>
     );
   });

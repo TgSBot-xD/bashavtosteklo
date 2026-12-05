@@ -23,18 +23,32 @@ export function useContactForm({ defaultService }: UseContactFormOptions) {
       phone: '',
       service: defaultService,
       comment: '',
+      website: '',
     },
   });
   const onSubmit = async (data: ContactFormData) => {
+    if (data.website !== '') {
+      setSubmitStatus('success');
+      form.reset();
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitStatus('idle');
 
     const cleanPhone = data.phone.replace(/\D/g, '');
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
     try {
+      if (!serviceId || !templateId || !publicKey) {
+        throw new Error('EmailJS configuration is incomplete');
+      }
+
       await emailjs.send(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? '',
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? '',
+        serviceId,
+        templateId,
         {
           name: data.name.trim(),
           phone: `+7 ${data.phone}`,
@@ -43,7 +57,7 @@ export function useContactForm({ defaultService }: UseContactFormOptions) {
           comment: data.comment?.trim() || 'Не указан',
         },
         {
-          publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? '',
+          publicKey,
         },
       );
 

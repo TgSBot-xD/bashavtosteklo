@@ -1,5 +1,6 @@
-import { MainPage } from 'src/pages/landing/ui/main';
 import { YandexMetricaProvider } from 'next-yandex-metrica';
+
+import { MainPage } from 'src/pages/landing/ui/main';
 
 export default function Home() {
   return (

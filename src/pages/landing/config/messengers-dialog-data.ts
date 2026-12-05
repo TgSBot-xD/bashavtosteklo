@@ -1,10 +1,10 @@
-const PHONE_NUMBER = '79272361784';
+import { companyData } from './company-data';
 
 export const messengers = [
   {
     id: 'whatsapp',
     name: 'WhatsApp',
-    href: `https://wa.me/${PHONE_NUMBER}`,
+    href: `https://wa.me/${companyData.phone.messenger}`,
     color: 'bg-green-500/80 hover:bg-green-600/80',
   },
   // {

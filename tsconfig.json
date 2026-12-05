@@ -13,7 +13,7 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
-    "typeRoots": ["./node_modules/@types", "./node_modules/@yandex/ymaps3-types"],
+    "typeRoots": ["./node_modules/@types"],
     "plugins": [
       {
         "name": "next"
@@ -25,8 +25,7 @@
       "entities/*": ["./src/entities/*"],
       "shared/*": ["./src/shared/*"],
       "app/*": ["./src/app/*"],
-      "public/*": ["./public/*"],
-      "ymaps3": ["./node_modules/@yandex/ymaps3-types"]
+      "public/*": ["./public/*"]
     },
     "baseUrl": "./",
     "forceConsistentCasingInFileNames": true,

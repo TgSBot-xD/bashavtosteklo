@@ -1,11 +1,10 @@
 import { type Metadata } from 'next';
 
-import favIcon from '../public/favicon.ico';
-
 import './globals.css';
 
 import { SentryProvider } from './_config/sentry-provider';
 import { ThemeProvider } from './_config/theme-provider';
+import { companyData } from 'pages/landing/config/company-data';
 
 const keywordsMetadata = [
   'Автостекло',
@@ -22,6 +21,56 @@ const keywordsMetadata = [
 const siteDescription =
   'Башавтостекло — замена, ремонт сколов и трещин, тонировка стёкол и оптики, бронирование плёнкой. Быстро, аккуратно, с гарантией. Работаем в Уфе.';
 
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoRepair',
+  '@id': `${companyData.url}/#business`,
+  name: companyData.name,
+  url: `${companyData.url}/`,
+  image: `${companyData.url}/og-image.jpg`,
+  description: siteDescription,
+  telephone: companyData.phone.international,
+  email: companyData.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: companyData.address.street,
+    addressLocality: companyData.address.locality,
+    addressRegion: companyData.address.region,
+    addressCountry: companyData.address.country,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: companyData.coordinates.latitude,
+    longitude: companyData.coordinates.longitude,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '10:00',
+      closes: '20:00',
+    },
+  ],
+  areaServed: {
+    '@type': 'City',
+    name: 'Уфа',
+  },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Услуги автоцентра',
+    itemListElement: [
+      'Замена автостёкол',
+      'Ремонт сколов и трещин',
+      'Тонирование стёкол и оптики',
+      'Бронирование защитной плёнкой',
+      'Обслуживание автокондиционеров',
+    ].map((name) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name },
+    })),
+  },
+};
+
 export const metadata: Metadata = {
   generator: 'Next.js',
   title: {
@@ -30,7 +79,7 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   keywords: keywordsMetadata,
-  authors: [{ name: 'Vladislav' }],
+  authors: [{ name: companyData.name, url: companyData.url }],
   creator: 'Soldatenko Daniil',
   publisher: 'Denisov Vladislav',
   formatDetection: {
@@ -38,17 +87,15 @@ export const metadata: Metadata = {
     address: true,
     telephone: true,
   },
-  metadataBase: new URL('https://башавтостекло.рф'),
+  metadataBase: new URL(companyData.url),
   alternates: {
     canonical: '/',
-    languages: {
-      'ru-RU': '/ru',
-    },
   },
+  icons: { icon: '/favicon.ico' },
   openGraph: {
     type: 'website',
     locale: 'ru_RU',
-    url: 'https://башавтостекло.рф',
+    url: `${companyData.url}/`,
     siteName: 'Башавтостекло',
     title: 'Башавтостекло — замена и ремонт автостёкол в Уфе',
     description: siteDescription,
@@ -90,7 +137,12 @@ export default function RootLayout({
   return (
     <html lang="ru" suppressHydrationWarning>
       <head>
-        <link rel="icon" href={favIcon.src} sizes="any" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replaceAll('<', '\\u003c'),
+          }}
+        />
       </head>
       <body className="dark:bg-background font-sans">
         <SentryProvider>

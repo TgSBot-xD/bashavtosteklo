@@ -1,0 +1,2 @@
+overrides:
+  'terser-webpack-plugin>serialize-javascript': 7.1.3

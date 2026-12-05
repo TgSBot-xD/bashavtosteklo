@@ -22,7 +22,8 @@ pnpm test:pw          # Запуск Playwright тестов
 pnpm test:pw:up       # Обновить визуальные снапшоты
 
 # Полная проверка
-pnpm validate         # typecheck + lint + format:check + fsd + test + test:pw
+pnpm validate         # typecheck + format + lint + fsd + unit + build
+pnpm validate:all     # validate + полный набор Playwright-тестов
 ```
 
 ## Структура тестов
@@ -57,11 +58,11 @@ Unit-тесты проверяют изолированную логику ко�
 
 ### Конфигурация
 
-Настройки Jest в `jest.config.js`:
+Настройки Jest в `jest.config.ts`:
 
 - Окружение: jsdom
-- Модульные пути соответствуют tsconfig
-- Поддержка TypeScript через ts-jest
+- Конфигурация Next.js загружается через `next/jest`
+- Модульные пути соответствуют `tsconfig.json`
 
 ## E2E тесты (Playwright)
 
@@ -73,6 +74,8 @@ Unit-тесты проверяют изолированную логику ко�
 | `contacts-map.pw.spec.ts`      | Загрузка и работа карты       |
 | `example.pw.spec.ts`           | Базовый пример                |
 | `nav-header.mobile.pw.spec.ts` | Мобильная навигация           |
+
+В CI функциональные тесты запускаются для Chromium в desktop- и mobile-конфигурациях. Перед тестами Playwright собирает проект и запускает статический каталог `out/` командой `pnpm preview`.
 
 ## Визуальные тесты (Playwright)
 

@@ -9,8 +9,9 @@ test.describe('contacts map block', () => {
     const contacts = page.getByTestId('contacts');
     await contacts.scrollIntoViewIfNeeded();
 
-    const mapContainer = contacts.locator('[class*="ymaps"]').first();
-    await expect(mapContainer).toBeVisible({ timeout: 10000 });
+    const mapFrame = contacts.getByTestId('contacts-map-frame');
+    await expect(mapFrame).toBeVisible({ timeout: 10000 });
+    await expect(mapFrame).toHaveAttribute('src', /yandex\.ru\/map-widget/);
   });
 
   test('should display "Открыть в картах" link with correct href', async ({ page }) => {

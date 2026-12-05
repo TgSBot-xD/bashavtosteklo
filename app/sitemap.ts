@@ -1,14 +1,13 @@
 import { MetadataRoute } from 'next';
 
+import { companyData } from 'pages/landing/config/company-data';
+
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://башавтостекло.рф';
-
   return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
+      url: `${companyData.url}/`,
       changeFrequency: 'monthly',
       priority: 1,
     },

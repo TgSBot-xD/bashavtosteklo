@@ -42,7 +42,7 @@ export function ExamplesWork() {
               />
             </div>
             <div className="flex flex-col gap-2 text-left md:self-start">
-              <h6 className="text-foreground flex text-sm font-bold md:text-base">{title}</h6>
+              <h3 className="text-foreground flex text-sm font-bold md:text-base">{title}</h3>
               <span className="text-foreground/60 flex text-xs md:text-sm">{description}</span>
             </div>
           </div>
@@ -58,7 +58,7 @@ export function ExamplesWork() {
       className="flex w-full flex-col gap-6 px-4 lg:max-w-4xl lg:px-0 xl:max-w-5xl 2xl:max-w-7xl"
     >
       <div className="flex w-max flex-col gap-2">
-        <h5 className="text-foreground text-2xl font-bold tracking-wide">Примеры работ</h5>
+        <h2 className="text-foreground text-2xl font-bold tracking-wide">Примеры работ</h2>
         <Divider />
       </div>
       <div className="flex flex-col gap-8 md:grid md:grid-cols-1 md:items-stretch lg:gap-6 2xl:w-full 2xl:grid-cols-[2fr_1fr]">

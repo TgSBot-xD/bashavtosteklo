@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
+import { companyData } from 'pages/landing/config/company-data';
 import { Header } from 'pages/landing/ui/header/header';
 
 function setWindowScrollY(scrollY: number) {
@@ -75,9 +76,9 @@ describe('when user scrolls on the page', () => {
 it('should render telephone link', () => {
   render(<Header />);
 
-  const telephoneLink = screen.getByRole('link', { name: '+7 (927) 236 51 08' });
+  const telephoneLink = screen.getByRole('link', { name: companyData.phone.compactDisplay });
 
-  expect(telephoneLink).toHaveAttribute('href', 'tel:+79272365108');
+  expect(telephoneLink).toHaveAttribute('href', `tel:${companyData.phone.international}`);
 });
 
 it('should render link to form', () => {

@@ -24,7 +24,7 @@ export function Reviews() {
       className="flex w-full flex-col gap-6 px-4 lg:max-w-4xl lg:px-0 xl:max-w-5xl 2xl:max-w-7xl"
     >
       <div className="flex w-max flex-col gap-2">
-        <h5 className="text-foreground text-2xl font-bold tracking-wide">Отзывы</h5>
+        <h2 className="text-foreground text-2xl font-bold tracking-wide">Отзывы</h2>
         <Divider />
       </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
@@ -49,7 +49,7 @@ function renderReviewsCards(reviews: ReviewItem[]) {
       <p className="text-foreground/80 md:text-foreground h-full min-h-1/3 text-sm tracking-wide md:text-base md:tracking-normal">
         {review}
       </p>
-      <h6 className="text-foreground text-sm font-bold md:text-base">{title}</h6>
+      <h3 className="text-foreground text-sm font-bold md:text-base">{title}</h3>
     </div>
   ));
 }

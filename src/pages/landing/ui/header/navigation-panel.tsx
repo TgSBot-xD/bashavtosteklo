@@ -23,17 +23,17 @@ interface RenderNavigationListOptions {
 
 export function NavigationPanel({ activeSection }: NavigationPanelProps) {
   return (
-    <section
+    <nav
       data-testid="navigation-panel"
-      aria-label="Навигация для Компютера"
-      className="-top-1/2xl:self-center hidden 2xl:flex"
+      aria-label="Основная навигация"
+      className="hidden xl:flex xl:self-center"
     >
       <NavigationMenu>
         <NavigationMenuList className="dark:text-foreground/80 gap-3">
           {renderNavigationList({ activeSection })}
         </NavigationMenuList>
       </NavigationMenu>
-    </section>
+    </nav>
   );
 }
 

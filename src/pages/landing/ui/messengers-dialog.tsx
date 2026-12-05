@@ -40,6 +40,7 @@ export function MessengersDialog() {
               <Link
                 key={id}
                 href={href}
+                target="_blank"
                 rel="noopener noreferrer"
                 className={`${color} text-foreground flex w-full items-center justify-center rounded-lg px-4 py-3 text-center font-medium transition-colors md:flex-1`}
                 onClick={() => handleMessengerClick(id)}

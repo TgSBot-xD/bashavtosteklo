@@ -3,31 +3,24 @@ import { render, screen } from '@testing-library/react';
 
 import { ContactMap } from '../../../ui/contacts/map';
 
-jest.mock('@pbe/react-yandex-maps', () => ({
-  YMaps: ({ children }: { children: React.ReactNode }) => <div data-testid="ymaps">{children}</div>,
-  Map: ({ children, className }: { children: React.ReactNode; className: string }) => (
-    <div data-testid="map" className={className}>
-      {children}
-    </div>
-  ),
-  Placemark: ({ properties }: { properties: { hintContent: string } }) => (
-    <div data-testid="placemark" data-hint={properties.hintContent} />
-  ),
-}));
-
 describe('ContactMap', () => {
   it('should render map container', () => {
     render(<ContactMap />);
 
-    expect(screen.getByTestId('ymaps')).toBeInTheDocument();
-    expect(screen.getByTestId('map')).toBeInTheDocument();
+    const map = screen.getByTitle('Башавтостекло на Яндекс Картах');
+
+    expect(map).toBeInTheDocument();
+    expect(map).toHaveAttribute('src', expect.stringContaining('yandex.ru/map-widget'));
+    expect(map).toHaveAttribute('loading', 'lazy');
   });
 
-  it('should render placemark with correct hint', () => {
+  it('should include company coordinates in map URL', () => {
     render(<ContactMap />);
 
-    const placemark = screen.getByTestId('placemark');
-    expect(placemark).toHaveAttribute('data-hint', 'БашАвтоСтекло');
+    expect(screen.getByTitle('Башавтостекло на Яндекс Картах')).toHaveAttribute(
+      'src',
+      expect.stringContaining('56.101349259825504%2C54.8229753078355'),
+    );
   });
 
   it('should render "Открыть в картах" link', () => {

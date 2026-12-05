@@ -29,7 +29,10 @@ export const onRequestError = async (
   const Sentry = await import('@sentry/nextjs');
   Sentry.captureException(error, {
     extra: {
-      request,
+      request: {
+        path: request.path,
+        method: request.method,
+      },
       context,
     },
   });

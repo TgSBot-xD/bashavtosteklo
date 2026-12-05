@@ -1,6 +1,6 @@
 # БашАвтоСтекло
 
-Современный лендинг для сервиса по ремонту и замене автостёкол в Уфе. Переработка устаревшего сайта [башавтостекло.рф](http://bashavtosteklo.ru).
+Современный лендинг сервиса по ремонту и замене автостёкол в Уфе: [башавтостекло.рф](https://башавтостекло.рф/).
 
 ## О проекте
 
@@ -22,34 +22,53 @@
 ## Быстрый старт
 
 ```bash
-# Установка
-pnpm install
+# Установка зависимостей из lock-файла
+pnpm install --frozen-lockfile
 
 # Разработка
 pnpm dev
 
-# Сборка
+# Production-сборка статического сайта
 pnpm build
-pnpm start
+
+# Локальный просмотр содержимого out/
+pnpm preview
 ```
+
+Сборка создаётся в каталоге `out/`. Проект использует `output: 'export'`, поэтому на production-сервере не запускается `next start`: веб-сервер ISPmanager раздаёт готовые HTML, CSS, JS и изображения.
+
+Перед первой локальной сборкой скопируйте `.env.example` в `.env.local` и заполните идентификаторы используемых интеграций. Файл `.env.local` не должен попадать в Git.
 
 ## Основные команды
 
-| Команда         | Описание                            |
-| --------------- | ----------------------------------- |
-| `pnpm dev`      | Dev-сервер на http://localhost:3000 |
-| `pnpm build`    | Production сборка                   |
-| `pnpm lint`     | Проверка ESLint                     |
-| `pnpm format`   | Форматирование Prettier             |
-| `pnpm test`     | Unit-тесты (Jest)                   |
-| `pnpm test:pw`  | E2E/визуальные тесты (Playwright)   |
-| `pnpm validate` | Полная проверка проекта             |
+| Команда             | Описание                                     |
+| ------------------- | -------------------------------------------- |
+| `pnpm dev`          | Dev-сервер на http://localhost:3000          |
+| `pnpm build`        | Статическая production-сборка в `out/`       |
+| `pnpm preview`      | Локальная раздача собранного каталога `out/` |
+| `pnpm lint`         | Проверка ESLint всего проекта                |
+| `pnpm format`       | Форматирование Prettier                      |
+| `pnpm test`         | Unit-тесты (Jest)                            |
+| `pnpm test:pw`      | E2E/визуальные тесты (Playwright)            |
+| `pnpm validate`     | Typecheck, lint, unit-тесты и сборка         |
+| `pnpm validate:all` | `validate` и полный набор Playwright-тестов  |
+
+## Публикация через ISPmanager
+
+1. Выполните `pnpm validate`.
+2. Создайте резервную копию текущего сайта в ISPmanager.
+3. Загрузите **содержимое** `out/` в публичный каталог домена.
+4. Сначала загружайте `_next/` и изображения, затем PHP-файлы, а HTML, `robots.txt` и `sitemap.xml` — последними.
+5. Проверьте главную страницу, мобильный звонок, форму, `/robots.txt`, `/sitemap.xml` и `/monitoring.php`.
+
+`public/monitoring.php` после сборки находится в `out/monitoring.php` и требует включённого PHP-обработчика. `public/.htaccess` добавляет кеширование и базовые заголовки только при обработке запросов Apache; Nginx игнорирует `.htaccess`, поэтому такие заголовки нужно включать в ISPmanager или через поддержку хостинга.
 
 ## Документация
 
 - [Архитектура проекта](docs/architecture.md)
 - [Компоненты и секции](docs/components.md)
 - [Тестирование](docs/testing.md)
+- [Публикация через ISPmanager](docs/deployment.md)
 
 ## Лицензия
 

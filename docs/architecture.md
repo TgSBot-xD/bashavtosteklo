@@ -4,15 +4,15 @@
 
 ### Frontend
 
-| Технология   | Версия  | Назначение                             |
-| ------------ | ------- | -------------------------------------- |
-| Next.js      | 16.1.1  | React-фреймворк с SSR/SSG и App Router |
-| React        | 19.2.3  | Библиотека для построения UI           |
-| TypeScript   | 5.9.3   | Типизированный JavaScript              |
-| Tailwind CSS | 4.1.18  | Utility-first CSS фреймворк            |
-| Radix UI     | -       | Доступные UI-компоненты                |
-| Lucide React | 0.562.0 | Библиотека иконок                      |
-| next-themes  | 0.4.6   | Поддержка светлой/тёмной темы          |
+| Технология   | Версия  | Назначение                         |
+| ------------ | ------- | ---------------------------------- |
+| Next.js      | 16.5.0  | App Router и статическая генерация |
+| React        | 19.2.3  | Библиотека для построения UI       |
+| TypeScript   | 5.9.3   | Типизированный JavaScript          |
+| Tailwind CSS | 4.1.18  | Utility-first CSS фреймворк        |
+| Radix UI     | -       | Доступные UI-компоненты            |
+| Lucide React | 0.562.0 | Библиотека иконок                  |
+| next-themes  | 0.4.6   | Поддержка светлой/тёмной темы      |
 
 ### Radix UI компоненты
 
@@ -25,12 +25,12 @@
 
 ### Формы и интеграции
 
-| Пакет                  | Назначение                   |
-| ---------------------- | ---------------------------- |
-| react-hook-form        | Управление состоянием форм   |
-| @react-input/mask      | Маскирование ввода (телефон) |
-| @emailjs/browser       | Отправка форм на email       |
-| @pbe/react-yandex-maps | Интеграция Яндекс.Карт       |
+| Пакет              | Назначение                        |
+| ------------------ | --------------------------------- |
+| react-hook-form    | Управление состоянием форм        |
+| @react-input/mask  | Маскирование ввода (телефон)      |
+| @emailjs/browser   | Отправка форм на email            |
+| iframe Яндекс Карт | Карта без runtime SDK и API-ключа |
 
 ### Инструменты разработки
 
@@ -72,6 +72,7 @@ app/
 ├── layout.tsx              # Root layout (SEO, шрифты, тема)
 ├── globals.css             # Глобальные стили
 ├── sitemap.ts              # Генерация sitemap.xml
+├── robots.ts               # Генерация robots.txt
 ├── (landing)/
 │   └── page.tsx            # Главная страница
 └── _config/
@@ -130,12 +131,14 @@ app/
 - Метаданные (title, description, keywords)
 - Open Graph теги
 - Автогенерация sitemap.xml
-- Server-Side Rendering
+- JSON-LD разметка `AutoRepair`
+- Статическая генерация HTML
 
-### Производительность
+### Production-сборка
 
-- SSR через Next.js
-- Оптимизация изображений
+- `output: 'export'` создаёт готовый каталог `out/`
+- ISPmanager раздаёт HTML, CSS, JS и изображения без Node.js-процесса
+- Изображения подготавливаются заранее, встроенный Next.js image optimizer на сервере не используется
 - Code splitting
 - Tree shaking
 

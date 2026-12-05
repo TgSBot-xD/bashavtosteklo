@@ -31,6 +31,16 @@ export function ContactForm() {
 
   return (
     <form id="form" onSubmit={onSubmit}>
+      <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+        <Label htmlFor="formWebsite">Не заполняйте это поле</Label>
+        <Input
+          id="formWebsite"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register('website')}
+        />
+      </div>
       <div className="flex flex-col">
         <div className="mt-2 flex flex-col">
           <Label
@@ -105,7 +115,11 @@ export function ContactForm() {
           rules={{ required: 'Выберите услугу' }}
           render={({ field }) => (
             <Select onValueChange={field.onChange} defaultValue={field.value}>
-              <SelectTrigger id="formService " className="dark:bg-inherit">
+              <SelectTrigger
+                id="formService"
+                aria-invalid={errors.service ? 'true' : 'false'}
+                className="dark:bg-inherit"
+              >
                 <SelectValue placeholder="Выберите услугу" />
               </SelectTrigger>
               <SelectContent className="bg-background dark:bg-background">
@@ -138,16 +152,20 @@ export function ContactForm() {
       </div>
 
       <div className="mt-4">
-        <Button type="submit" disabled={isSubmitting}>
+        <Button type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
           {isSubmitting ? 'Отправка...' : 'Отправить'}
         </Button>
       </div>
 
       {submitStatus === 'success' && (
-        <p className="mt-3 text-sm text-green-600">Заявка успешно отправлена!</p>
+        <p role="status" aria-live="polite" className="mt-3 text-sm text-green-600">
+          Заявка успешно отправлена!
+        </p>
       )}
       {submitStatus === 'error' && (
-        <p className="mt-3 text-sm text-red-600">Ошибка отправки. Попробуйте позже.</p>
+        <p role="alert" className="mt-3 text-sm text-red-600">
+          Ошибка отправки. Попробуйте позже.
+        </p>
       )}
     </form>
   );

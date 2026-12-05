@@ -1,3 +1,4 @@
+import { companyData } from './company-data';
 import { ContactInfoItem } from '../models/types';
 
 export const serviceOptions = [
@@ -14,21 +15,23 @@ export const contactInfoData: ContactInfoItem[] = [
   {
     id: 1,
     title: 'Адрес',
-    description: 'Уфа, Черниковка ул. Дмитрия Донского, 50а Подъезд со стороны улицы Свободы.',
+    description: `${companyData.address.display}. Подъезд со стороны улицы Свободы.`,
   },
   {
     id: 2,
     title: 'График',
-    description: 'Пн-Вс: 10:00–20:00',
+    description: companyData.openingHours,
   },
   {
     id: 3,
     title: 'Телефон',
-    description: '+7 (927) 236-17-84',
+    description: companyData.phone.display,
+    href: `tel:${companyData.phone.international}`,
   },
   {
     id: 4,
     title: 'Почта',
-    description: 'bashavtosteklo@yandex.ru',
+    description: companyData.email,
+    href: `mailto:${companyData.email}`,
   },
 ];

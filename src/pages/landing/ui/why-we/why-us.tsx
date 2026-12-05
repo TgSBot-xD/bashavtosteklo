@@ -19,7 +19,7 @@ function renderWhyUsItems() {
       <div data-testid={id} key={id} className="flex flex-row items-start gap-2">
         <Check className="text-primary/80 w-7 self-start" />
         <div className="flex flex-col">
-          <h6 className="text-sm font-bold">{title}</h6>
+          <h3 className="text-sm font-bold">{title}</h3>
           <p className="text-foreground/80 text-sm">{description}</p>
         </div>
       </div>

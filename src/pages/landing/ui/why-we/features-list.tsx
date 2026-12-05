@@ -47,7 +47,7 @@ export function FeaturesList() {
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        <h5 className="text-lg/6 font-bold">Фокус на качестве и предсказуемом результате</h5>
+        <h3 className="text-lg/6 font-bold">Фокус на качестве и предсказуемом результате</h3>
         <p className="text-foreground/70 text-sm/6">
           Комплексные работы выполняют несколько специалистов: каждый отвечает за свою часть. Подбор
           материалов — под желание и бюджет. На месте есть комфортные мелочи, чтобы вы не теряли

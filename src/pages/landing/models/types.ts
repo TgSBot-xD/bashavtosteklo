@@ -93,10 +93,12 @@ export interface ContactFormData {
   phone: string;
   service: string;
   comment: string;
+  website: string;
 }
 
 export type ContactInfoItem = {
   id: number;
   title: string;
-  description: React.ReactNode;
+  description: string;
+  href?: string;
 };

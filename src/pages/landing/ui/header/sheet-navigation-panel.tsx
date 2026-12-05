@@ -3,6 +3,7 @@ import { useMetrica } from 'next-yandex-metrica';
 import { useState } from 'react';
 
 import { renderNavigationList } from './navigation-panel';
+import { companyData } from '../../config/company-data';
 import { SectionId } from '../../lib/use-active-section';
 import { MessengersDialog } from '../messengers-dialog';
 
@@ -54,13 +55,14 @@ export function SheetNavigationPanel({ sideOfSidebar, activeSection }: SheetNavi
   };
 
   return (
-    <div className="flex items-center 2xl:hidden">
+    <div className="flex items-center xl:hidden">
       <Sheet open={sheetPanel} onOpenChange={handleSheetOpenChange}>
         <SheetTrigger
           data-testid="header-sheet-mobile-trigger"
+          aria-label="Открыть меню"
           className="border-foreground/20 h-max rounded-sm border p-3"
         >
-          <Menu className="h-auto w-5" />
+          <Menu aria-hidden="true" className="h-auto w-5" />
         </SheetTrigger>
         <SheetContent
           data-testid="header-sheet-mobile-content"
@@ -70,7 +72,7 @@ export function SheetNavigationPanel({ sideOfSidebar, activeSection }: SheetNavi
         >
           <SheetHeader>
             <SheetTitle asChild>
-              <h4>БАШАВТОСТЕКЛО</h4>
+              <span>БАШАВТОСТЕКЛО</span>
             </SheetTitle>
           </SheetHeader>
           <SheetFooter className="flex items-center gap-10 md:gap-10">
@@ -93,7 +95,7 @@ export function SheetNavigationPanel({ sideOfSidebar, activeSection }: SheetNavi
               </ButtonLink>
               <ButtonLink
                 variant="secondary"
-                href="tel:+79272365108"
+                href={`tel:${companyData.phone.international}`}
                 className="dark:bg-secondary/40 dark:text-foreground/90 lg:hidden"
                 onClick={handlePhoneClick}
               >
@@ -105,10 +107,10 @@ export function SheetNavigationPanel({ sideOfSidebar, activeSection }: SheetNavi
             {/* Отвечает за кнопку закрытия на панели */}
             <SheetClose
               data-testid="header-sheet-mobile-close-button"
-              asChild
+              aria-label="Закрыть меню"
               className="flex self-end"
             >
-              <X />
+              <X aria-hidden="true" />
             </SheetClose>
           </SheetFooter>
         </SheetContent>

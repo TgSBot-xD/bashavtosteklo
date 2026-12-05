@@ -71,8 +71,8 @@ function SheetContent({
             `ring-offset-background focus:ring-ring data-[state=open]:bg-secondary absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none ${showCloseButton ? '' : 'hidden'}`,
           )}
         >
-          <XIcon className="size-4" />
-          <span className="sr-only">Close</span>
+          <XIcon aria-hidden="true" className="size-4" />
+          <span className="sr-only">Закрыть</span>
         </SheetPrimitive.Close>
       </SheetPrimitive.Content>
     </SheetPortal>

@@ -69,7 +69,7 @@ function ButtonLink({
   variant = 'default',
   ...props
 }: React.ComponentProps<'button'> & ButtonLinkItems) {
-  const isAnchor = href.startsWith('#');
+  const isInternalRoute = href.startsWith('/') && !href.startsWith('//');
 
   return (
     <Button
@@ -78,14 +78,14 @@ function ButtonLink({
       {...props}
       asChild
     >
-      {isAnchor ? (
-        <a href={href} className="cursor-pointer">
-          {children}
-        </a>
-      ) : (
+      {isInternalRoute ? (
         <Link href={href} className="cursor-pointer">
           {children}
         </Link>
+      ) : (
+        <a href={href} className="cursor-pointer">
+          {children}
+        </a>
       )}
     </Button>
   );

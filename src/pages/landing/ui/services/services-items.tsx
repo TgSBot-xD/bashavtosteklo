@@ -14,7 +14,7 @@ function renderServicesList() {
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-between">
             {/* Header секции услуг */}
-            <span className="text-foreground/90 text-base font-bold lg:text-lg">{title}</span>
+            <h3 className="text-foreground/90 text-base font-bold lg:text-lg">{title}</h3>
             <span className="ring-foreground/10 rounded-lg px-2 py-1 text-xs text-nowrap ring">
               {workingHours}
             </span>
