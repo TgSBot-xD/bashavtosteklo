@@ -55,7 +55,8 @@ jobs:
   e2e:
     name: Functional browser tests
     needs: quality
-    runs-on: ubuntu-latest
+    # Playwright 1.57 does not support the Ubuntu 26.04 image currently used by ubuntu-latest.
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
       CI: true
