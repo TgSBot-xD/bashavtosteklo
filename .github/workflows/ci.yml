@@ -44,6 +44,9 @@ jobs:
           php -l public/monitoring.php
           bash scripts/test-monitoring.sh
 
+      - name: Style Fix
+        run: pnpm format
+
       - name: Validate project
         run: pnpm validate
 
