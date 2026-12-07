@@ -33,15 +33,12 @@ describe('ContactMap', () => {
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
-  it('should render a 2GIS link with company coordinates', () => {
+  it('should render the correct 2GIS link', () => {
     render(<ContactMap />);
 
     const link = screen.getByRole('link', { name: 'Открыть в 2ГИС' });
     expect(link).toBeInTheDocument();
-    expect(link).toHaveAttribute(
-      'href',
-      'https://2gis.ru/ufa/geo/56.101349259825504,54.8229753078355',
-    );
+    expect(link).toHaveAttribute('href', 'https://go.2gis.com/7ovTn');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });

@@ -6,7 +6,7 @@ const COORDINATES: [number, number] = [
 ];
 const YANDEX_MAPS_URL = `https://yandex.ru/maps/?pt=${COORDINATES[1]},${COORDINATES[0]}&z=16&l=map`;
 const YANDEX_MAPS_EMBED_URL = `https://yandex.ru/map-widget/v1/?ll=${COORDINATES[1]}%2C${COORDINATES[0]}&z=16&pt=${COORDINATES[1]}%2C${COORDINATES[0]}&l=map`;
-const TWO_GIS_MAPS_URL = `https://2gis.ru/ufa/geo/${COORDINATES[1]},${COORDINATES[0]}`;
+const TWO_GIS_MAPS_URL = 'https://go.2gis.com/7ovTn';
 
 export function ContactMap() {
   return (

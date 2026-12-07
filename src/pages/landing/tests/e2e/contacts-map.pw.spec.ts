@@ -30,10 +30,7 @@ test.describe('contacts map block', () => {
 
     const link = contacts.getByRole('link', { name: 'Открыть в 2ГИС' });
     await expect(link).toBeVisible();
-    await expect(link).toHaveAttribute(
-      'href',
-      'https://2gis.ru/ufa/geo/56.101349259825504,54.8229753078355',
-    );
+    await expect(link).toHaveAttribute('href', 'https://go.2gis.com/7ovTn');
     await expect(link).toHaveAttribute('target', '_blank');
     await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
