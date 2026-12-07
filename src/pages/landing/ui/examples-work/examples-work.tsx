@@ -62,7 +62,7 @@ export function ExamplesWork() {
         <Divider />
       </div>
       <div className="flex flex-col gap-8 md:grid md:grid-cols-1 md:items-stretch lg:gap-6 2xl:w-full 2xl:grid-cols-[2fr_1fr]">
-        <ImageCompare activeId={activeId} />
+        <ImageCompare key={activeId} activeId={activeId} />
         <div className="bg-card/80 flex flex-col gap-6 rounded-lg p-4 shadow-xl/20 xl:justify-between xl:gap-0">
           {renderExamplesList()}
         </div>

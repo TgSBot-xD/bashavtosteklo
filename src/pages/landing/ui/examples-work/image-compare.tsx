@@ -4,6 +4,7 @@ import * as Sentry from '@sentry/nextjs';
 import Image from 'next/image';
 import { useState } from 'react';
 
+import { PhotoPreview } from '../photo-preview';
 import { examplesData } from 'pages/landing/config/examples-data';
 
 export function ImageCompare({ activeId }: { activeId: number }) {
@@ -28,15 +29,17 @@ export function ImageCompare({ activeId }: { activeId: number }) {
             <p className="text-muted-foreground text-sm">Изображение недоступно</p>
           </div>
         ) : (
-          <Image
-            data-testid={`examples-image-${activeId}`}
-            src={activeItem.image.src}
-            alt={activeItem.image.alt}
-            fill
-            sizes="(max-width: 1024px) 100vw, 66vw"
-            className="object-cover"
-            onError={handleImageError}
-          />
+          <PhotoPreview src={activeItem.image.src} alt={activeItem.image.alt}>
+            <Image
+              data-testid={`examples-image-${activeId}`}
+              src={activeItem.image.src}
+              alt={activeItem.image.alt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 66vw"
+              className="object-cover"
+              onError={handleImageError}
+            />
+          </PhotoPreview>
         )}
       </div>
     </div>
