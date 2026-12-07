@@ -53,10 +53,9 @@ test('opens, zooms and closes work photos', async ({ page }) => {
   await expect(dialog).toBeVisible();
   await expect(dialog.getByTestId('photo-preview-image')).toBeVisible();
   const viewport = dialog.getByTestId('photo-viewport');
+  const image = viewport.getByTestId('photo-preview-image');
   await expect
-    .poll(() =>
-      viewport.getByTestId('photo-preview-image').evaluate((img: HTMLImageElement) => img.naturalWidth),
-    )
+    .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
     .toBeGreaterThan(0);
   await viewport.focus();
   await page.keyboard.press('+');
@@ -112,4 +111,58 @@ test('zooms with the mouse wheel and pans by dragging without a zoom button', as
   await page.keyboard.press('0');
   await expect(viewport).toHaveAttribute('data-scale', '1.000');
   await expect(viewport).toHaveAttribute('data-offset-x', '0.00');
+});
+
+test('supports two-finger pinch and touch drag on mobile Chromium', async ({
+  page,
+  browserName,
+  isMobile,
+}) => {
+  test.skip(browserName !== 'chromium' || !isMobile, 'Requires mobile Chromium touch input');
+  await page.goto('/');
+  await page.getByRole('button', { name: /Увеличить фото: Процесс замены/ }).tap();
+  const viewport = page.getByTestId('photo-viewport');
+  const image = viewport.getByTestId('photo-preview-image');
+  await expect
+    .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+  const rect = await viewport.boundingBox();
+  if (!rect) throw new Error('Photo viewport is not visible');
+  const x = rect.x + rect.width / 2;
+  const y = rect.y + rect.height / 2;
+  const session = await page.context().newCDPSession(page);
+
+  await session.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [
+      { x: x - 25, y, id: 1 },
+      { x: x + 25, y, id: 2 },
+    ],
+  });
+  await session.send('Input.dispatchTouchEvent', {
+    type: 'touchMove',
+    touchPoints: [
+      { x: x - 75, y, id: 1 },
+      { x: x + 75, y, id: 2 },
+    ],
+  });
+  await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await expect
+    .poll(async () => Number(await viewport.getAttribute('data-scale')))
+    .toBeGreaterThan(1.5);
+
+  const before = Number(await viewport.getAttribute('data-offset-x'));
+  await session.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ x, y, id: 1 }],
+  });
+  await session.send('Input.dispatchTouchEvent', {
+    type: 'touchMove',
+    touchPoints: [{ x: x + 40, y, id: 1 }],
+  });
+  await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await expect
+    .poll(async () => Number(await viewport.getAttribute('data-offset-x')))
+    .toBeGreaterThan(before);
+  await session.detach();
 });
