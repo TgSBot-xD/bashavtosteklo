@@ -11,11 +11,11 @@ export function HeroContent() {
   return (
     <section
       data-testid="hero-content"
-      className="flex w-full max-w-7xl flex-col gap-6 p-4 md:p-0 lg:self-end lg:pr-4"
+      className="flex w-full min-w-0 flex-col gap-4 md:gap-6 xl:col-start-1 xl:row-start-1 xl:self-end"
     >
       <Breadcrumbs />
-      <div className="flex flex-col justify-center gap-4">
-        <h1 className="text-foreground flex text-4xl font-bold md:text-4xl lg:text-6xl">
+      <div className="flex flex-col justify-center gap-3 md:gap-4">
+        <h1 className="text-foreground flex text-3xl font-bold sm:text-4xl lg:text-6xl">
           Автостёкла и всё, что с ними связано.
         </h1>
         <p className="flex max-w-xl text-base/6 text-wrap md:text-base lg:text-lg">
@@ -23,9 +23,9 @@ export function HeroContent() {
           аккуратно, с гарантией.
         </p>
       </div>
-      <section className="flex flex-col gap-10 lg:gap-10">
-        <div className="flex flex-col items-center gap-6 md:flex-row">
-          <div className="flex flex-row items-center gap-12 md:gap-6">
+      <section className="flex flex-col gap-4 md:gap-8 xl:gap-10">
+        <div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center md:gap-6">
+          <div className="flex flex-wrap items-center gap-3 md:gap-6">
             <ButtonLink
               href={`tel:${companyData.phone.international}`}
               variant="default"
@@ -37,12 +37,12 @@ export function HeroContent() {
             <MessengersDialog />
           </div>
 
-          <ButtonLink variant="link" href="#services">
+          <ButtonLink variant="link" href="#services" className="px-0 md:px-4">
             Смотреть услуги
             <MoveRight />
           </ButtonLink>
         </div>
-        <div className="flex flex-col gap-4 md:flex-row">{renderSecondaryInfoItems()}</div>
+        <div className="flex flex-wrap gap-2 md:gap-4">{renderSecondaryInfoItems()}</div>
       </section>
     </section>
   );
@@ -52,7 +52,7 @@ function renderSecondaryInfoItems() {
   return secondaryInfoItems.map(({ id, label }) => {
     return (
       <span
-        className="flex w-full items-center justify-center rounded-full border border-gray-500/40 bg-gray-500/20 p-2 text-sm md:w-max md:text-base"
+        className="flex w-max max-w-full items-center justify-center rounded-full border border-gray-500/40 bg-gray-500/20 px-3 py-2 text-xs md:text-base"
         key={id}
         data-testid={`secondary-info-${id}`}
       >

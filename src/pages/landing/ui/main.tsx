@@ -9,9 +9,9 @@ import { WhyWeSection } from './why-we/hero-section';
 
 export function MainPage() {
   return (
-    <div className="flex min-h-screen flex-col gap-32">
+    <div className="flex min-h-screen flex-col gap-8 md:gap-16 xl:gap-32">
       <Header />
-      <main className="relative flex flex-col items-center gap-24">
+      <main className="relative flex flex-col items-center gap-14 md:gap-20 xl:gap-24">
         <HeroSection />
         <Services />
         <WhyWeSection />
