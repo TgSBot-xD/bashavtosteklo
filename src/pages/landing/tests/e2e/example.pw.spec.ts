@@ -44,3 +44,39 @@ test.describe('examples work block', () => {
     await expect(firstExampleImage).toBeVisible();
   });
 });
+
+test('opens, zooms and closes work photos', async ({ page }) => {
+  await page.goto('/');
+  const trigger = page.getByRole('button', { name: /Увеличить фото: Процесс замены/ });
+  await trigger.click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByTestId('photo-preview-image')).toBeVisible();
+  await dialog.getByRole('button', { name: 'Увеличить ×2' }).click();
+  await expect(dialog.getByRole('button', { name: 'Уместить на экране' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+  await page.getByTestId('examples-trigger-2').click();
+  await page.getByRole('button', { name: /Увеличить фото: Ремонт скола/ }).click();
+  await expect(dialog.getByTestId('photo-preview-image')).toHaveAttribute('alt', /Ремонт скола/);
+  await expect(dialog.getByRole('button', { name: 'Увеличить ×2' })).toBeVisible();
+  await dialog.getByRole('button', { name: 'Закрыть' }).click();
+  await expect(dialog).not.toBeVisible();
+});
+
+test('opens photos in the why we block', async ({ page }) => {
+  await page.goto('/');
+  const photos = page.getByTestId('features-list-image').getByRole('button');
+  await expect(photos).toHaveCount(3);
+  for (const photo of await photos.all()) {
+    await photo.click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.getByTestId('photo-preview-image')).toBeVisible();
+    await dialog.getByRole('button', { name: 'Закрыть' }).click();
+    await expect(dialog).not.toBeVisible();
+  }
+});

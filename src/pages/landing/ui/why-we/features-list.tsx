@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 import { featureList } from '../../config/why-we-data';
+import { PhotoPreview } from '../photo-preview';
 import gelick from 'public/why-we/gelick.webp';
 import maybach from 'public/why-we/maybach.webp';
 import toyota from 'public/why-we/toyota.webp';
@@ -13,36 +14,42 @@ export function FeaturesList() {
     >
       <div data-testid="features-list-image" className="grid aspect-video grid-cols-2 gap-2">
         <div className="relative">
-          <Image
-            src={gelick}
-            alt="Замена лобового стекла на Mercedes-Benz G-Class"
-            fill
-            sizes="(max-width: 768px) 50vw, 33vw"
-            className="rounded-l-lg object-cover"
-            placeholder="blur"
-          />
+          <PhotoPreview src={gelick.src} alt="Замена лобового стекла на Mercedes-Benz G-Class">
+            <Image
+              src={gelick}
+              alt="Замена лобового стекла на Mercedes-Benz G-Class"
+              fill
+              sizes="(max-width: 768px) 50vw, 33vw"
+              className="rounded-l-lg object-cover"
+              placeholder="blur"
+            />
+          </PhotoPreview>
         </div>
         <div className="grid grid-rows-2 gap-2">
           <div className="relative rounded-md">
-            <Image
-              src={maybach}
-              alt="Тонировка стёкол на Mercedes-Maybach"
-              fill
-              sizes="(max-width: 768px) 25vw, 17vw"
-              className="rounded-t-lg rounded-tl-none object-cover"
-              placeholder="blur"
-            />
+            <PhotoPreview src={maybach.src} alt="Тонировка стёкол на Mercedes-Maybach">
+              <Image
+                src={maybach}
+                alt="Тонировка стёкол на Mercedes-Maybach"
+                fill
+                sizes="(max-width: 768px) 25vw, 17vw"
+                className="rounded-t-lg rounded-tl-none object-cover"
+                placeholder="blur"
+              />
+            </PhotoPreview>
           </div>
 
           <div className="relative">
-            <Image
-              src={toyota}
-              alt="Ремонт автостекла на Toyota"
-              fill
-              sizes="(max-width: 768px) 25vw, 17vw"
-              className="rounded-r-lg rounded-tr-none object-cover"
-              placeholder="blur"
-            />
+            <PhotoPreview src={toyota.src} alt="Ремонт автостекла на Toyota">
+              <Image
+                src={toyota}
+                alt="Ремонт автостекла на Toyota"
+                fill
+                sizes="(max-width: 768px) 25vw, 17vw"
+                className="rounded-r-lg rounded-tr-none object-cover"
+                placeholder="blur"
+              />
+            </PhotoPreview>
           </div>
         </div>
       </div>
