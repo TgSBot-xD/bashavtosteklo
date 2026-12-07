@@ -27,6 +27,8 @@ export function useContactForm({ defaultService }: UseContactFormOptions) {
     },
   });
   const onSubmit = async (data: ContactFormData) => {
+    if (isSubmitting) return;
+
     if (data.website !== '') {
       setSubmitStatus('success');
       form.reset();
@@ -58,18 +60,21 @@ export function useContactForm({ defaultService }: UseContactFormOptions) {
         },
         {
           publicKey,
+          blockHeadless: true,
+          limitRate: { id: 'contact-form', throttle: 30_000 },
         },
       );
 
       setSubmitStatus('success');
       reachGoal('form_submit_success', { service: data.service });
       form.reset();
-    } catch (error) {
+    } catch {
       setSubmitStatus('error');
       reachGoal('form_submit_error');
-      Sentry.captureException(error, {
+      // Do not forward provider responses, form values or customer details to monitoring.
+      Sentry.captureMessage('Contact form submission failed', {
+        level: 'warning',
         tags: { component: 'ContactForm', action: 'emailSubmit' },
-        extra: { service: data.service },
       });
     } finally {
       setIsSubmitting(false);
