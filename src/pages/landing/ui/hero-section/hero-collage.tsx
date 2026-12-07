@@ -49,7 +49,7 @@ export function HeroCollage() {
               sizes={sizes}
               loading={loading}
               placeholder="blur"
-              className={`rounded-lg ${fit}`}
+              className={fit}
             />
           </PhotoPreview>
         </div>

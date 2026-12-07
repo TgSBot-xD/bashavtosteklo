@@ -14,39 +14,51 @@ export function FeaturesList() {
     >
       <div data-testid="features-list-image" className="grid aspect-video grid-cols-2 gap-2">
         <div className="relative">
-          <PhotoPreview src={gelick.src} alt="Замена лобового стекла на Mercedes-Benz G-Class">
+          <PhotoPreview
+            src={gelick.src}
+            alt="Замена лобового стекла на Mercedes-Benz G-Class"
+            className="rounded-none rounded-l-lg"
+          >
             <Image
               src={gelick}
               alt="Замена лобового стекла на Mercedes-Benz G-Class"
               fill
               sizes="(max-width: 768px) 50vw, 33vw"
-              className="rounded-l-lg object-cover"
+              className="object-cover"
               placeholder="blur"
             />
           </PhotoPreview>
         </div>
         <div className="grid grid-rows-2 gap-2">
           <div className="relative rounded-md">
-            <PhotoPreview src={maybach.src} alt="Тонировка стёкол на Mercedes-Maybach">
+            <PhotoPreview
+              src={maybach.src}
+              alt="Тонировка стёкол на Mercedes-Maybach"
+              className="rounded-none rounded-tr-lg"
+            >
               <Image
                 src={maybach}
                 alt="Тонировка стёкол на Mercedes-Maybach"
                 fill
                 sizes="(max-width: 768px) 25vw, 17vw"
-                className="rounded-t-lg rounded-tl-none object-cover"
+                className="object-cover"
                 placeholder="blur"
               />
             </PhotoPreview>
           </div>
 
           <div className="relative">
-            <PhotoPreview src={toyota.src} alt="Ремонт автостекла на Toyota">
+            <PhotoPreview
+              src={toyota.src}
+              alt="Ремонт автостекла на Toyota"
+              className="rounded-none rounded-br-lg"
+            >
               <Image
                 src={toyota}
                 alt="Ремонт автостекла на Toyota"
                 fill
                 sizes="(max-width: 768px) 25vw, 17vw"
-                className="rounded-r-lg rounded-tr-none object-cover"
+                className="object-cover"
                 placeholder="blur"
               />
             </PhotoPreview>

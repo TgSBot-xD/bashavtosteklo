@@ -84,6 +84,63 @@ test('opens photos in the why we block', async ({ page }) => {
   }
 });
 
+test('closes photo previews without leaving a pointer focus outline', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const photos = page.getByTestId('features-list-image').getByRole('button');
+  await expect(photos).toHaveCount(3);
+
+  for (const photo of await photos.all()) {
+    await expect(photo).toHaveCSS('overflow', 'hidden');
+    if (isMobile) {
+      await photo.tap();
+    } else {
+      await photo.click();
+    }
+
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    const close = dialog.getByRole('button', { name: 'Закрыть' });
+    if (isMobile) {
+      await close.tap();
+    } else {
+      await close.click();
+    }
+    await expect(dialog).not.toBeVisible();
+    await expect(photo).toBeFocused();
+    await expect
+      .poll(() => photo.evaluate((element) => getComputedStyle(element, '::after').outlineWidth))
+      .toBe('0px');
+  }
+
+  await expect(photos.nth(1)).toHaveCSS('border-top-left-radius', '0px');
+  await expect(photos.nth(2)).toHaveCSS('border-top-right-radius', '0px');
+  await expect(photos.nth(2)).toHaveCSS('border-bottom-left-radius', '0px');
+  await expect(photos.nth(2)).not.toHaveCSS('border-bottom-right-radius', '0px');
+});
+
+test('retains the keyboard focus indicator after closing a photo preview', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'Keyboard interaction is tested on desktop');
+  await page.goto('/');
+  const photo = page.getByTestId('features-list-image').getByRole('button').first();
+  await photo.click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('button', { name: 'Закрыть' }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(photo).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(photo).toBeFocused();
+  await expect
+    .poll(() => photo.evaluate((element) => getComputedStyle(element, '::after').outlineWidth))
+    .toBe('2px');
+});
+
 test('zooms with the mouse wheel and pans by dragging without a zoom button', async ({
   page,
   isMobile,
