@@ -6,6 +6,7 @@ const COORDINATES: [number, number] = [
 ];
 const YANDEX_MAPS_URL = `https://yandex.ru/maps/?pt=${COORDINATES[1]},${COORDINATES[0]}&z=16&l=map`;
 const YANDEX_MAPS_EMBED_URL = `https://yandex.ru/map-widget/v1/?ll=${COORDINATES[1]}%2C${COORDINATES[0]}&z=16&pt=${COORDINATES[1]}%2C${COORDINATES[0]}&l=map`;
+const TWO_GIS_MAPS_URL = `https://2gis.ru/ufa/geo/${COORDINATES[1]},${COORDINATES[0]}`;
 
 export function ContactMap() {
   return (
@@ -32,7 +33,15 @@ export function ContactMap() {
           rel="noopener noreferrer"
           className="bg-foreground text-background hover:bg-foreground/90 rounded-full px-4 py-2 text-sm font-medium transition-colors"
         >
-          Открыть в картах
+          Открыть в Яндекс Картах
+        </a>
+        <a
+          href={TWO_GIS_MAPS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-foreground text-background hover:bg-foreground/90 rounded-full px-4 py-2 text-sm font-medium transition-colors"
+        >
+          Открыть в 2ГИС
         </a>
         <span className="bg-foreground/10 text-foreground/70 rounded-full px-4 py-2 text-sm">
           точка: Донского 50а
