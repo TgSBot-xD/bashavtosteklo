@@ -30,7 +30,7 @@ export function ContactForm() {
   } = form;
 
   return (
-    <form id="form" onSubmit={onSubmit}>
+    <form id="form" method="post" onSubmit={onSubmit}>
       <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
         <Label htmlFor="formWebsite">Не заполняйте это поле</Label>
         <Input
@@ -38,6 +38,7 @@ export function ContactForm() {
           type="text"
           tabIndex={-1}
           autoComplete="off"
+          className="ym-disable-keys"
           {...register('website')}
         />
       </div>
@@ -53,6 +54,7 @@ export function ContactForm() {
             id="formName"
             type="text"
             autoComplete="name"
+            className="ym-disable-keys"
             placeholder="Например, Максим"
             aria-invalid={errors.name ? 'true' : 'false'}
             {...register('name', {
@@ -90,7 +92,7 @@ export function ContactForm() {
                   inputMode="tel"
                   autoComplete="tel"
                   placeholder="(999) 999-99-99"
-                  className="rounded-l-none"
+                  className="ym-disable-keys rounded-l-none"
                   aria-invalid={errors.phone ? 'true' : 'false'}
                   value={field.value}
                   onChange={(e) => field.onChange(formatPhoneNumber(e.target.value))}
@@ -142,6 +144,7 @@ export function ContactForm() {
         <Textarea
           id="formNote"
           rows={3}
+          className="ym-disable-keys"
           placeholder="Марка/модель, что нужно сделать, удобное время"
           aria-invalid={errors.comment ? 'true' : 'false'}
           {...register('comment', {

@@ -1,7 +1,7 @@
 import emailjs from '@emailjs/browser';
 import * as Sentry from '@sentry/nextjs';
 import { useMetrica } from 'next-yandex-metrica';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 import type { ContactFormData } from 'pages/landing/models/types';
@@ -15,6 +15,7 @@ interface UseContactFormOptions {
 export function useContactForm({ defaultService }: UseContactFormOptions) {
   const { reachGoal } = useMetrica();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const submitting = useRef(false);
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>('idle');
 
   const form = useForm<ContactFormData>({
@@ -27,12 +28,15 @@ export function useContactForm({ defaultService }: UseContactFormOptions) {
     },
   });
   const onSubmit = async (data: ContactFormData) => {
+    if (submitting.current) return;
+
     if (data.website !== '') {
       setSubmitStatus('success');
       form.reset();
       return;
     }
 
+    submitting.current = true;
     setIsSubmitting(true);
     setSubmitStatus('idle');
 
@@ -58,20 +62,24 @@ export function useContactForm({ defaultService }: UseContactFormOptions) {
         },
         {
           publicKey,
+          blockHeadless: true,
+          limitRate: { id: 'contact-form', throttle: 30_000 },
         },
       );
 
       setSubmitStatus('success');
       reachGoal('form_submit_success', { service: data.service });
       form.reset();
-    } catch (error) {
+    } catch {
       setSubmitStatus('error');
       reachGoal('form_submit_error');
-      Sentry.captureException(error, {
+      // Do not forward provider responses, form values or customer details to monitoring.
+      Sentry.captureMessage('Contact form submission failed', {
+        level: 'warning',
         tags: { component: 'ContactForm', action: 'emailSubmit' },
-        extra: { service: data.service },
       });
     } finally {
+      submitting.current = false;
       setIsSubmitting(false);
     }
   };

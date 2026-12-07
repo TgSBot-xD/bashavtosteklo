@@ -39,8 +39,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Validate PHP endpoint syntax
-        run: php -l public/monitoring.php
+      - name: Validate PHP endpoint syntax and rejection paths
+        run: |
+          php -l public/monitoring.php
+          bash scripts/test-monitoring.sh
 
       - name: Validate project
         run: pnpm validate
@@ -52,6 +54,21 @@ jobs:
           path: out
           if-no-files-found: error
           retention-days: 7
+
+  dependency-audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: |
+          corepack enable
+          corepack prepare pnpm@10.28.0 --activate
+          pnpm audit --audit-level high
 
   e2e:
     name: Functional browser tests
