@@ -1,7 +1,7 @@
 import emailjs from '@emailjs/browser';
 import * as Sentry from '@sentry/nextjs';
 import { useMetrica } from 'next-yandex-metrica';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 import type { ContactFormData } from 'pages/landing/models/types';
@@ -15,7 +15,6 @@ interface UseContactFormOptions {
 export function useContactForm({ defaultService }: UseContactFormOptions) {
   const { reachGoal } = useMetrica();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const submitting = useRef(false);
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>('idle');
 
   const form = useForm<ContactFormData>({
@@ -28,7 +27,7 @@ export function useContactForm({ defaultService }: UseContactFormOptions) {
     },
   });
   const onSubmit = async (data: ContactFormData) => {
-    if (submitting.current) return;
+    if (isSubmitting) return;
 
     if (data.website !== '') {
       setSubmitStatus('success');
@@ -36,7 +35,6 @@ export function useContactForm({ defaultService }: UseContactFormOptions) {
       return;
     }
 
-    submitting.current = true;
     setIsSubmitting(true);
     setSubmitStatus('idle');
 
@@ -79,7 +77,6 @@ export function useContactForm({ defaultService }: UseContactFormOptions) {
         tags: { component: 'ContactForm', action: 'emailSubmit' },
       });
     } finally {
-      submitting.current = false;
       setIsSubmitting(false);
     }
   };
