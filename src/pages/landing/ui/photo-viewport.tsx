@@ -29,7 +29,10 @@ export function PhotoViewport({ src, alt }: { src: string; alt: string }) {
       const viewportWidth = viewport.clientWidth;
       const viewportHeight = viewport.clientHeight;
       if (!viewportWidth || !viewportHeight) return;
-      const fit = Math.min(viewportWidth / image.naturalWidth, viewportHeight / image.naturalHeight);
+      const fit = Math.min(
+        viewportWidth / image.naturalWidth,
+        viewportHeight / image.naturalHeight,
+      );
 
       return {
         viewportWidth,
@@ -166,7 +169,7 @@ export function PhotoViewport({ src, alt }: { src: string; alt: string }) {
       data-scale={view.scale.toFixed(3)}
       data-offset-x={view.x.toFixed(2)}
       data-offset-y={view.y.toFixed(2)}
-      className="focus-visible:ring-ring relative min-h-0 flex-1 cursor-grab touch-none select-none overflow-hidden rounded-md bg-black focus-visible:ring-2 focus-visible:outline-none active:cursor-grabbing"
+      className="focus-visible:ring-ring relative min-h-0 flex-1 cursor-grab touch-none overflow-hidden rounded-md bg-black select-none focus-visible:ring-2 focus-visible:outline-none active:cursor-grabbing"
     >
       {failed ? (
         <p role="status" className="flex h-full items-center justify-center p-4 text-white">

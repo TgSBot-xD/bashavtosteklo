@@ -84,7 +84,10 @@ test('opens photos in the why we block', async ({ page }) => {
   }
 });
 
-test('closes photo previews without leaving a pointer focus outline', async ({ page, isMobile }) => {
+test('closes photo previews without leaving a pointer focus outline', async ({
+  page,
+  isMobile,
+}) => {
   await page.goto('/');
   const photos = page.getByTestId('features-list-image').getByRole('button');
   await expect(photos).toHaveCount(3);

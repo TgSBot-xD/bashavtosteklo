@@ -28,7 +28,7 @@
     "test:up": "jest -u",
     "test:pw": "playwright test",
     "test:pw:up": "playwright test --update-snapshots",
-    "validate": "pnpm typecheck && pnpm format:check && pnpm lint && pnpm fsd && pnpm test --runInBand && pnpm build",
+    "validate": "pnpm typecheck && pnpm format && pnpm format:check && pnpm lint && pnpm fsd && pnpm test --runInBand && pnpm build",
     "validate:all": "pnpm validate && pnpm test:pw",
     "prepare": "husky"
   },
