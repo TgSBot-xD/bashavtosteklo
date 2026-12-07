@@ -53,6 +53,11 @@ test('opens, zooms and closes work photos', async ({ page }) => {
   await expect(dialog).toBeVisible();
   await expect(dialog.getByTestId('photo-preview-image')).toBeVisible();
   const viewport = dialog.getByTestId('photo-viewport');
+  await expect
+    .poll(() =>
+      viewport.getByTestId('photo-preview-image').evaluate((img: HTMLImageElement) => img.naturalWidth),
+    )
+    .toBeGreaterThan(0);
   await viewport.focus();
   await page.keyboard.press('+');
   await expect(viewport).toHaveAttribute('data-scale', '1.250');
@@ -89,8 +94,11 @@ test('zooms with the mouse wheel and pans by dragging without a zoom button', as
   await page.getByRole('button', { name: /Увеличить фото: Процесс замены/ }).click();
   const viewport = page.getByTestId('photo-viewport');
   const image = viewport.getByTestId('photo-preview-image');
-  await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-  const rect = (await viewport.boundingBox())!;
+  await expect
+    .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+  const rect = await viewport.boundingBox();
+  if (!rect) throw new Error('Photo viewport is not visible');
   const x = rect.x + rect.width / 2;
   const y = rect.y + rect.height / 2;
   await page.mouse.move(x, y);

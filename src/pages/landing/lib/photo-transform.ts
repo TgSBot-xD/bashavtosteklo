@@ -17,7 +17,11 @@ export function constrainPhotoView(view: PhotoView, bounds: PhotoBounds): PhotoV
   const maxX = Math.max(0, (bounds.imageWidth * view.scale - bounds.viewportWidth) / 2);
   const maxY = Math.max(0, (bounds.imageHeight * view.scale - bounds.viewportHeight) / 2);
 
-  return { scale: view.scale, x: clamp(view.x, -maxX, maxX), y: clamp(view.y, -maxY, maxY) };
+  return {
+    scale: view.scale,
+    x: maxX ? clamp(view.x, -maxX, maxX) : 0,
+    y: maxY ? clamp(view.y, -maxY, maxY) : 0,
+  };
 }
 
 export function zoomPhotoView(

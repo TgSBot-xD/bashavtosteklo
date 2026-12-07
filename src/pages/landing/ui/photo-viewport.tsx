@@ -3,11 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
-import {
-  constrainPhotoView,
-  initialPhotoView,
-  zoomPhotoView,
-} from '../lib/photo-transform';
+import { constrainPhotoView, initialPhotoView, zoomPhotoView } from '../lib/photo-transform';
 
 type Point = { x: number; y: number };
 
@@ -21,14 +17,15 @@ export function PhotoViewport({ src, alt }: { src: string; alt: string }) {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    const viewport = viewportRef.current;
-    if (!viewport) return;
+    const element = viewportRef.current;
+    if (!element) return;
+    const viewport = element;
 
     const pointers = new Map<number, Point>();
 
     function getBounds() {
       const image = imageRef.current;
-      if (!image?.naturalWidth || !image.naturalHeight || !viewport) return;
+      if (!image?.naturalWidth || !image.naturalHeight) return;
       const viewportWidth = viewport.clientWidth;
       const viewportHeight = viewport.clientHeight;
       if (!viewportWidth || !viewportHeight) return;
@@ -43,7 +40,7 @@ export function PhotoViewport({ src, alt }: { src: string; alt: string }) {
     }
 
     function relative(point: Point) {
-      const rect = viewport!.getBoundingClientRect();
+      const rect = viewport.getBoundingClientRect();
       return { x: point.x - rect.left - rect.width / 2, y: point.y - rect.top - rect.height / 2 };
     }
 
@@ -66,7 +63,7 @@ export function PhotoViewport({ src, alt }: { src: string; alt: string }) {
     function onWheel(event: WheelEvent) {
       if (!getBounds()) return;
       event.preventDefault();
-      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport!.clientHeight : 1;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientHeight : 1;
       const factor = Math.exp(-event.deltaY * unit * 0.0025);
       zoom(factor, relative({ x: event.clientX, y: event.clientY }));
     }
@@ -74,7 +71,7 @@ export function PhotoViewport({ src, alt }: { src: string; alt: string }) {
     function onPointerDown(event: PointerEvent) {
       if (event.button !== 0 || pointers.size >= 2 || !getBounds()) return;
       pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-      viewport!.setPointerCapture(event.pointerId);
+      viewport.setPointerCapture(event.pointerId);
     }
 
     function onPointerMove(event: PointerEvent) {
@@ -169,7 +166,7 @@ export function PhotoViewport({ src, alt }: { src: string; alt: string }) {
       data-scale={view.scale.toFixed(3)}
       data-offset-x={view.x.toFixed(2)}
       data-offset-y={view.y.toFixed(2)}
-      className="focus-visible:ring-ring relative min-h-0 flex-1 touch-none cursor-grab overflow-hidden rounded-md bg-black select-none focus-visible:ring-2 focus-visible:outline-none active:cursor-grabbing"
+      className="focus-visible:ring-ring relative min-h-0 flex-1 cursor-grab touch-none overflow-hidden rounded-md bg-black select-none focus-visible:ring-2 focus-visible:outline-none active:cursor-grabbing"
     >
       {failed ? (
         <p role="status" className="flex h-full items-center justify-center p-4 text-white">

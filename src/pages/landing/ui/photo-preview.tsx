@@ -29,16 +29,16 @@ export function PhotoPreview({ src, alt, children }: PhotoPreviewProps) {
           </span>
         </button>
       </DialogTrigger>
-      <DialogContent
-        className="flex h-[92dvh] w-[96vw] max-w-none flex-col gap-3 p-3 sm:max-w-none"
-      >
+      <DialogContent className="flex h-[92dvh] w-[96vw] max-w-none flex-col gap-3 p-3 sm:max-w-none">
         <DialogTitle className="pr-10 text-sm leading-normal sm:text-base">{alt}</DialogTitle>
         <PhotoViewport src={src} alt={alt} />
         <DialogDescription className="text-center text-xs">
           <span className="hidden sm:inline">
             Колесо мыши — масштаб, перетаскивание — перемещение. Клавиши +/−, стрелки и 0.
           </span>
-          <span className="sm:hidden">Разведите два пальца для увеличения, потяните для перемещения.</span>
+          <span className="sm:hidden">
+            Разведите два пальца для увеличения, потяните для перемещения.
+          </span>
         </DialogDescription>
       </DialogContent>
     </Dialog>
