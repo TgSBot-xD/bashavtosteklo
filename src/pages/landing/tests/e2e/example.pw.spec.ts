@@ -52,18 +52,17 @@ test('opens, zooms and closes work photos', async ({ page }) => {
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog.getByTestId('photo-preview-image')).toBeVisible();
-  await dialog.getByRole('button', { name: 'Увеличить ×2' }).click();
-  await expect(dialog.getByRole('button', { name: 'Уместить на экране' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
+  const viewport = dialog.getByTestId('photo-viewport');
+  await viewport.focus();
+  await page.keyboard.press('+');
+  await expect(viewport).toHaveAttribute('data-scale', '1.250');
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
   await expect(trigger).toBeFocused();
   await page.getByTestId('examples-trigger-2').click();
   await page.getByRole('button', { name: /Увеличить фото: Ремонт скола/ }).click();
   await expect(dialog.getByTestId('photo-preview-image')).toHaveAttribute('alt', /Ремонт скола/);
-  await expect(dialog.getByRole('button', { name: 'Увеличить ×2' })).toBeVisible();
+  await expect(viewport).toHaveAttribute('data-scale', '1.000');
   await dialog.getByRole('button', { name: 'Закрыть' }).click();
   await expect(dialog).not.toBeVisible();
 });
@@ -79,4 +78,30 @@ test('opens photos in the why we block', async ({ page }) => {
     await dialog.getByRole('button', { name: 'Закрыть' }).click();
     await expect(dialog).not.toBeVisible();
   }
+});
+
+test('zooms with the mouse wheel and pans by dragging without a zoom button', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'Mouse interaction is tested on desktop');
+  await page.goto('/');
+  await page.getByRole('button', { name: /Увеличить фото: Процесс замены/ }).click();
+  const viewport = page.getByTestId('photo-viewport');
+  const image = viewport.getByTestId('photo-preview-image');
+  await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  const rect = (await viewport.boundingBox())!;
+  const x = rect.x + rect.width / 2;
+  const y = rect.y + rect.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.wheel(0, -1000);
+  await expect(viewport).toHaveAttribute('data-scale', '4.000');
+  await page.mouse.down();
+  await page.mouse.move(x + 60, y + 40, { steps: 5 });
+  await page.mouse.up();
+  await expect(viewport).not.toHaveAttribute('data-offset-x', '0.00');
+  await viewport.focus();
+  await page.keyboard.press('0');
+  await expect(viewport).toHaveAttribute('data-scale', '1.000');
+  await expect(viewport).toHaveAttribute('data-offset-x', '0.00');
 });

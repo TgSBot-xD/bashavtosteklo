@@ -1,10 +1,10 @@
 'use client';
 
 import { Maximize2 } from 'lucide-react';
-import Image from 'next/image';
-import { useState } from 'react';
 
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from 'shared/ui';
+import { PhotoViewport } from './photo-viewport';
+
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from 'shared/ui';
 
 import type { ReactNode } from 'react';
 
@@ -15,16 +15,8 @@ type PhotoPreviewProps = {
 };
 
 export function PhotoPreview({ src, alt, children }: PhotoPreviewProps) {
-  const [zoomed, setZoomed] = useState(false);
-  const [failed, setFailed] = useState(false);
-
   return (
-    <Dialog
-      onOpenChange={() => {
-        setZoomed(false);
-        setFailed(false);
-      }}
-    >
+    <Dialog>
       <DialogTrigger asChild>
         <button
           type="button"
@@ -38,38 +30,16 @@ export function PhotoPreview({ src, alt, children }: PhotoPreviewProps) {
         </button>
       </DialogTrigger>
       <DialogContent
-        aria-describedby={undefined}
         className="flex h-[92dvh] w-[96vw] max-w-none flex-col gap-3 p-3 sm:max-w-none"
       >
         <DialogTitle className="pr-10 text-sm leading-normal sm:text-base">{alt}</DialogTitle>
-        <div className="min-h-0 flex-1 overflow-auto rounded-md bg-black">
-          {failed ? (
-            <p role="status" className="flex h-full items-center justify-center p-4 text-white">
-              Изображение недоступно
-            </p>
-          ) : (
-            <div className={zoomed ? 'relative h-[200%] w-[200%]' : 'relative h-full w-full'}>
-              <Image
-                src={src}
-                alt={alt}
-                fill
-                sizes="100vw"
-                className="object-contain"
-                data-testid="photo-preview-image"
-                onError={() => setFailed(true)}
-              />
-            </div>
-          )}
-        </div>
-        <button
-          type="button"
-          aria-pressed={zoomed}
-          disabled={failed}
-          onClick={() => setZoomed((value) => !value)}
-          className="bg-muted text-foreground hover:bg-accent rounded-md px-4 py-2 text-sm disabled:opacity-50"
-        >
-          {zoomed ? 'Уместить на экране' : 'Увеличить ×2'}
-        </button>
+        <PhotoViewport src={src} alt={alt} />
+        <DialogDescription className="text-center text-xs">
+          <span className="hidden sm:inline">
+            Колесо мыши — масштаб, перетаскивание — перемещение. Клавиши +/−, стрелки и 0.
+          </span>
+          <span className="sm:hidden">Разведите два пальца для увеличения, потяните для перемещения.</span>
+        </DialogDescription>
       </DialogContent>
     </Dialog>
   );
