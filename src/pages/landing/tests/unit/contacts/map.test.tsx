@@ -46,6 +46,6 @@ describe('ContactMap', () => {
   it('should render address badge', () => {
     render(<ContactMap />);
 
-    expect(screen.getByText('точка: Донского 50а')).toBeInTheDocument();
+    expect(screen.getByText('ул. Дмитрия Донского, 50а')).toBeInTheDocument();
   });
 });

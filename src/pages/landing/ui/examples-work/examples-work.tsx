@@ -24,7 +24,7 @@ export function ExamplesWork() {
           type="button"
           data-testid={`examples-trigger-${id}`}
           key={id}
-          aria-label={`Кнопка для отображения примера работы ${title}`}
+          aria-label={`Показать пример: ${title}`}
           onClick={() => handleClickOnExampleItem(id)}
           className={cn(
             'hover:ring-foreground/20 flex w-full max-w-full cursor-pointer p-3 hover:rounded-lg hover:ring hover:transition-all',
@@ -58,7 +58,7 @@ export function ExamplesWork() {
       className="flex w-full flex-col gap-6 px-4 lg:max-w-4xl lg:px-0 xl:max-w-5xl 2xl:max-w-7xl"
     >
       <div className="flex w-max flex-col gap-2">
-        <h2 className="text-foreground text-2xl font-bold tracking-wide">Примеры работ</h2>
+        <h2 className="text-foreground text-2xl font-bold tracking-wide">Наши работы</h2>
         <Divider />
       </div>
       <div className="flex flex-col gap-8 md:grid md:grid-cols-1 md:items-stretch lg:gap-6 2xl:w-full 2xl:grid-cols-[2fr_1fr]">

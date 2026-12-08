@@ -91,7 +91,7 @@ export function SheetNavigationPanel({ sideOfSidebar, activeSection }: SheetNavi
                 className="w-full p-6 md:hidden"
                 onClick={handleOnlineBookingClick}
               >
-                Онлайн-запись
+                Оставить заявку
               </ButtonLink>
               <ButtonLink
                 variant="secondary"

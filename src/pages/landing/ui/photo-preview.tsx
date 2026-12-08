@@ -68,10 +68,10 @@ export function PhotoPreview({ src, alt, children, className }: PhotoPreviewProp
         <PhotoViewport src={src} alt={alt} />
         <DialogDescription className="text-center text-xs">
           <span className="hidden sm:inline">
-            Колесо мыши — масштаб, перетаскивание — перемещение. Клавиши +/−, стрелки и 0.
+            Увеличивайте фото колесом мыши или клавишами +/−. Перемещайте мышью или стрелками. 0 — сброс.
           </span>
           <span className="sm:hidden">
-            Разведите два пальца для увеличения, потяните для перемещения.
+            Разведите два пальца, чтобы увеличить фото. Перетаскивайте фото пальцем.
           </span>
         </DialogDescription>
       </DialogContent>

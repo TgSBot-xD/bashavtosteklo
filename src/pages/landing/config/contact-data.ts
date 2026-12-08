@@ -2,11 +2,11 @@ import { companyData } from './company-data';
 import { ContactInfoItem } from '../models/types';
 
 export const serviceOptions = [
-  'Замена стекол',
-  'Ремонт сколов/трещин',
-  'Тонирование стекол',
-  'Тонирование оптики',
-  'Бронирование пленкой',
+  'Замена стёкол',
+  'Ремонт сколов и трещин',
+  'Тонировка стёкол',
+  'Тонировка оптики',
+  'Бронирование плёнкой',
   'Заправка кондиционера',
   'Другое',
 ] as const;
@@ -19,7 +19,7 @@ export const contactInfoData: ContactInfoItem[] = [
   },
   {
     id: 2,
-    title: 'График',
+    title: 'Режим работы',
     description: companyData.openingHours,
   },
   {
@@ -30,7 +30,7 @@ export const contactInfoData: ContactInfoItem[] = [
   },
   {
     id: 4,
-    title: 'Почта',
+    title: 'Электронная почта',
     description: companyData.email,
     href: `mailto:${companyData.email}`,
   },

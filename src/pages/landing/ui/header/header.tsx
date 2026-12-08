@@ -52,7 +52,7 @@ export function Header() {
               className="hidden md:flex lg:p-5 xl:text-base"
               onClick={() => reachGoal('online_booking_click', { location: 'header' })}
             >
-              Онлайн-запись
+              Оставить заявку
             </ButtonLink>
             <SheetNavigationPanel sideOfSidebar="right" activeSection={activeSection} />
           </div>

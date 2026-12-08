@@ -83,7 +83,7 @@ it('should render telephone link', () => {
 
 it('should render link to form', () => {
   render(<Header />);
-  const linkToForm = screen.getByRole('link', { name: 'Онлайн-запись' });
+  const linkToForm = screen.getByRole('link', { name: 'Оставить заявку' });
 
   expect(linkToForm).toHaveAttribute('href', '#form');
 });
