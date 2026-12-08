@@ -35,7 +35,7 @@ export const secondaryInfoItems: HeroSecondaryInfoItem[] = [
   },
   {
     id: 2,
-    label: 'Пн-ВС: 10:00-20:00',
+    label: 'Ежедневно 10:00–20:00',
   },
   {
     id: 3,
@@ -48,26 +48,26 @@ export const highlightItems: HighlightItem[] = [
     id: 1,
     displayIndex: '01',
     title: 'Замена стёкол',
-    description: 'От 1 часа · гарантия 1 год · стекла напрямую с заводов',
+    description: 'Установка от 1 часа. Гарантия на работу 1 год.',
   },
   {
     id: 2,
     displayIndex: '02',
-    title: 'Ремонт',
-    description: 'От 10 минут · современный прозрачный полимер',
+    title: 'Ремонт сколов',
+    description: 'Заполняем сколы прозрачным полимером. От 10 минут.',
   },
   {
     id: 3,
     displayIndex: '03',
     title: 'Тонировка',
-    description: 'Плёнка США/Корея · гарантия 5–10 лет',
+    description: 'Плёнки из США и Кореи с гарантией 5–10 лет.',
   },
 ] as const;
 
 export const highlightPerks: HighlightPerk[] = [
   {
     id: 1,
-    label: 'чай/кофе',
+    label: 'Чай и кофе',
   },
   {
     id: 2,
@@ -75,6 +75,6 @@ export const highlightPerks: HighlightPerk[] = [
   },
   {
     id: 3,
-    label: 'Печеньки',
+    label: 'Печенье',
   },
 ] as const;

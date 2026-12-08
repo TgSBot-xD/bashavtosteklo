@@ -8,7 +8,7 @@ export const examplesData: ExampleWorkItem[] = [
   {
     id: 1,
     title: 'Замена лобового стекла',
-    description: 'Подбор по VIN · герметик по регламенту · выдача с гарантией.',
+    description: 'Подбираем стекло по VIN и устанавливаем с гарантией.',
     image: {
       src: placingTheWindshield.src,
       alt: 'Процесс замены лобового стекла автомобиля в сервисе Башавтостекло',
@@ -19,7 +19,7 @@ export const examplesData: ExampleWorkItem[] = [
   {
     id: 2,
     title: 'Ремонт сколов',
-    description: 'Полимерная заливка · “невидимый” результат, если позволяет зона.',
+    description: 'Заполняем скол полимером, чтобы снизить риск появления трещин.',
     image: {
       src: chipRepair.src,
       alt: 'Ремонт скола на лобовом стекле полимерной заливкой',
@@ -30,7 +30,7 @@ export const examplesData: ExampleWorkItem[] = [
   {
     id: 3,
     title: 'Тонировка',
-    description: 'Плёнка США/Корея · ровные кромки · аккуратная усадка.',
+    description: 'Подгоняем плёнку по форме стекла и обрабатываем края.',
     image: {
       src: tinting.src,
       alt: 'Тонировка боковых стёкол автомобиля плёнкой',
@@ -41,7 +41,7 @@ export const examplesData: ExampleWorkItem[] = [
   {
     id: 4,
     title: 'Бронирование кузова и фар',
-    description: 'Антигравий · защита от пескоструя · внешний вид “как новый”.',
+    description: 'Оклеиваем кузов и фары для защиты от сколов и дорожного песка.',
     image: {
       src: booking.src,
       alt: 'Бронирование фар и кузова автомобиля защитной плёнкой',

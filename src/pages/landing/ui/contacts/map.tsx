@@ -44,7 +44,7 @@ export function ContactMap() {
           Открыть в 2ГИС
         </a>
         <span className="bg-foreground/10 text-foreground/70 rounded-full px-4 py-2 text-sm">
-          точка: Донского 50а
+          ул. Дмитрия Донского, 50а
         </span>
       </div>
     </div>

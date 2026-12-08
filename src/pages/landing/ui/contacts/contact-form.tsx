@@ -55,7 +55,7 @@ export function ContactForm() {
             type="text"
             autoComplete="name"
             className="ym-disable-keys"
-            placeholder="Например, Максим"
+            placeholder="Ваше имя"
             aria-invalid={errors.name ? 'true' : 'false'}
             {...register('name', {
               required: 'Введите имя',
@@ -79,7 +79,7 @@ export function ContactForm() {
             rules={{
               required: 'Введите телефон',
               validate: (value) =>
-                value.replaceAll(/\D/g, '').length === 10 || 'Введите корректный номер телефона',
+                value.replaceAll(/\D/g, '').length === 10 || 'Введите 10 цифр номера телефона',
             }}
             render={({ field }) => (
               <div className="flex">
@@ -145,7 +145,7 @@ export function ContactForm() {
           id="formNote"
           rows={3}
           className="ym-disable-keys"
-          placeholder="Марка/модель, что нужно сделать, удобное время"
+          placeholder="Марка и модель автомобиля, что нужно сделать, удобное время"
           aria-invalid={errors.comment ? 'true' : 'false'}
           {...register('comment', {
             maxLength: { value: 500, message: 'Максимум 500 символов' },
@@ -156,18 +156,18 @@ export function ContactForm() {
 
       <div className="mt-4">
         <Button type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
-          {isSubmitting ? 'Отправка...' : 'Отправить'}
+          {isSubmitting ? 'Отправляем…' : 'Отправить заявку'}
         </Button>
       </div>
 
       {submitStatus === 'success' && (
         <p role="status" aria-live="polite" className="mt-3 text-sm text-green-600">
-          Заявка успешно отправлена!
+          Заявка отправлена.
         </p>
       )}
       {submitStatus === 'error' && (
         <p role="alert" className="mt-3 text-sm text-red-600">
-          Ошибка отправки. Попробуйте позже.
+          Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.
         </p>
       )}
     </form>

@@ -16,11 +16,11 @@ export function HeroContent() {
       <Breadcrumbs />
       <div className="flex flex-col justify-center gap-3 md:gap-4">
         <h1 className="text-foreground flex text-3xl font-bold sm:text-4xl lg:text-6xl">
-          Автостёкла и всё, что с ними связано.
+          Замена и ремонт автостёкол в Уфе
         </h1>
         <p className="flex max-w-xl text-base/6 text-wrap md:text-base lg:text-lg">
-          Замена, ремонт сколов и трещин, тонировка стекол и оптики, бронирование плёнкой. Быстро,
-          аккуратно, с гарантией.
+          Меняем автостёкла, ремонтируем сколы и трещины. Тонируем стёкла и оптику, оклеиваем
+          кузов защитной плёнкой и заправляем кондиционеры.
         </p>
       </div>
       <section className="flex flex-col gap-4 md:gap-8 xl:gap-10">
@@ -38,7 +38,7 @@ export function HeroContent() {
           </div>
 
           <ButtonLink variant="link" href="#services" className="px-0 md:px-4">
-            Смотреть услуги
+            Все услуги
             <MoveRight />
           </ButtonLink>
         </div>
