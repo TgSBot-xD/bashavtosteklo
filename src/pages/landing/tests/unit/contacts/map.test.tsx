@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 
 import { ContactMap } from '../../../ui/contacts/map';
 
@@ -41,6 +42,21 @@ describe('ContactMap', () => {
     expect(link).toHaveAttribute('href', 'https://go.2gis.com/7ovTn');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('should switch to the alternative map at the same coordinates and back', async () => {
+    const user = userEvent.setup();
+    render(<ContactMap />);
+
+    await user.click(screen.getByRole('button', { name: 'Показать OpenStreetMap' }));
+    const frame = screen.getByTitle('Башавтостекло на OpenStreetMap');
+    const url = new URL(frame.getAttribute('src')!);
+    expect(url.origin).toBe('https://www.openstreetmap.org');
+    expect(url.searchParams.get('marker')).toBe('54.8229753078355,56.101349259825504');
+    expect(screen.getByRole('link', { name: 'Открыть в 2ГИС' })).toBeVisible();
+
+    await user.click(screen.getByRole('button', { name: 'Вернуться к Яндекс Картам' }));
+    expect(screen.getByTitle('Башавтостекло на Яндекс Картах')).toBeInTheDocument();
   });
 
   it('should render address badge', () => {
